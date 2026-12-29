@@ -55,7 +55,7 @@ def _is_initial(raw: str) -> bool:
 
 def _name_word(raw: str, prose: bool, own: frozenset[str] = frozenset(), unknown: bool = True) -> bool:
     r = raw.rstrip(".")
-    w = fold(r).replace("'", "")
+    w = (fold(r).removesuffix("'s") if unknown else fold(r)).replace("'", "")
     if len(w) < 2 or w in _NOT_NAME or w in _STATE_WORDS or w in BANK_SHORT or w.replace("-", "") in own:
         return False
     firsts, lasts = lists()
