@@ -605,7 +605,7 @@ class _Handler(BaseHTTPRequestHandler):
             if asset:
                 self._asset(asset.group(1))
             elif path == "/":
-                page = PAGE / "index.html"
+                page = PAGE / ("home.html" if srv.site.get("edition") == "standalone" else "index.html")
                 self._send(200, page.read_bytes() if page.is_file() else FALLBACK, TYPES[".html"])
             elif path == "/api/site":
                 model = _model_state()

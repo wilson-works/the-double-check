@@ -893,6 +893,14 @@ def _mask_spans(lines: list[str], masks: list[dict[str, object]], i: int, spans:
     return len(made)
 
 
+_PERSONS_NUMBER, _TAX_NUMBER = re.compile(r"\[(?:SSN|ITIN)\b"), re.compile(r"\[(?:SSN|ITIN|EIN)\b")
+_WHOLE_AMOUNT = re.compile(r"\s*[-(]?\$?\d[\d,]{0,8}\)?\s*")
+
+
+def _amount_row(line: str) -> bool:
+    return bool(_AMOUNT_LINE.search(line) or any(_WHOLE_AMOUNT.fullmatch(line, a, b) for a, b in _field_spans(line)))
+
+
 def _mask_people(lines: list[str], masks: list[dict[str, object]], ident: object) -> int:
     from doublecheck.reader.privacy.people import BUSINESS, People, for_identity
 
@@ -900,15 +908,22 @@ def _mask_people(lines: list[str], masks: list[dict[str, object]], ident: object
     for i, line in enumerate(lines):
         if line == SECOND_READING:
             continue
-        spans, at = [], 0
-        for cell in identity_swap.view(line).split(identity_swap.SEAM):
-            found = [(a, b) for a, b, _ in people.people_at(cell, unknown=False)
+        # A name in no list may be a shop on a row with an amount, so it is left there unless a person's number is beside it.
+        spans, at, view = [], 0, identity_swap.view(line)
+        writing = bool(_PERSONS_NUMBER.search(line)) or not _amount_row(line)
+        numbered = writing and bool(_TAX_NUMBER.search(line))
+        cells = view.split(identity_swap.SEAM)
+        if numbered and not any(len(c[a:b].split()) > 1 for c in cells for a, b, _ in people.people_at(c)):
+            cells = [view.replace(identity_swap.SEAM, ",")]
+        for cell in cells:
+            found = [(a, b) for a, b, _ in people.people_at(cell, unknown=writing)
                      if not any(w in BUSINESS for w in re.findall(r"[a-z']+", cell[a:b].lower()))
                      and not re.fullmatch(r"code\s+[a-z]{1,2}", cell[a:b].strip(), re.IGNORECASE)]
-            if len(re.findall(r"(?<![A-Za-z])[a-z]{2,}", _MARK.sub(" ", cell))) >= 2:
+            if numbered or len(re.findall(r"(?<![A-Za-z])[a-z]{2,}", _MARK.sub(" ", cell))) >= 2:
                 found += [s for s in people.unknown_at(cell) if not any(s[0] < b and a < s[1] for a, b in found)]
             for a, b in found:
                 ends = [m.span() for m in _COLUMN_MARK.finditer(line, at + a, at + b)]
+                ends = sorted(ends + [(k, k + 1) for k in range(at + a, at + b) if view[k] == identity_swap.SEAM])
                 for x, y in zip([at + a, *(e for _, e in ends)], [*(s for s, _ in ends), at + b], strict=True):
                     if ends:
                         x, y = x + len(line[x:y]) - len(line[x:y].lstrip(" ,;")), y - len(line[x:y]) + len(line[x:y].rstrip(" ,;"))

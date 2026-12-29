@@ -126,7 +126,7 @@ _NOT_NAME: Final = frozenset(
     "please call called thanks thank dear attn attention hello hi lunch dinner meeting met coffee tenant tenants "
     "our your their my his her its we you they he she it is was be has have had will would can could may might "
     "about after before this that these those here there today tomorrow yesterday sent received from invoice "
-    "employee employer spouse dependent member partner shareholder owner recipient contractor vendor customer "
+    "employee employer spouse dependent member partner shareholder owner recipient contractor vendor customer ein "
     "total balance amount date name address phone email page register report statement summary "
     "january february march april may june july august september october november december jan feb mar apr jun jul "
     "aug sep sept oct nov dec monday tuesday wednesday thursday friday saturday sunday".split())

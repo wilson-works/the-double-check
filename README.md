@@ -10,8 +10,8 @@ It reads PDF, Word, Excel, CSV and text files. With a scan reader added, it also
 You need Windows 10 or 11 and [Python 3.12 or later](https://www.python.org/downloads/).
 
 1. On this page, press the green **Code** button, then **Download ZIP**.
-2. Right-click the downloaded file, choose **Extract All**, and open the folder that comes out, `the-double-check-main`. If there is
-   another folder of the same name inside it, open that one too.
+2. Right-click the downloaded file, choose **Extract All**, and open the folder that comes out (its name starts with
+   `the-double-check`). If there is another folder of the same name inside it, open that one too.
 3. Double-click **Start Double Check.cmd**. The first start sets it up, once, and needs the internet for that.
    Windows may ask first, because the file came from the internet: press **Run**, or **More info** and then **Run anyway**.
 4. Double Check opens in your browser. Keep the black window open while you use it.
