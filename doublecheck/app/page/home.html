@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+<meta name="referrer" content="no-referrer">
+<title>Double Check</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="review.css">
+<link rel="stylesheet" href="look.css">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="stage.css">
+<script src="common.js" defer></script>
+<script src="words.js" defer></script>
+<script src="whose.js" defer></script>
+<script src="drop.js" defer></script>
+<script src="mark3d.js" defer></script>
+<script src="models.js" defer></script>
+<script src="settings.js" defer></script>
+</head>
+<body class="plain desk home-body stage-body">
+<a class="skip" href="#files">Skip to the files</a>
+<header class="bar">
+  <span class="brand"><span class="bar-mark m3d-host still" aria-hidden="true"></span><span class="mark">Double Check</span></span>
+  <nav class="screens" aria-label="Screens">
+    <a data-screen="drop" href="home.html">Home</a><a data-screen="watch" href="watch.html">Watch</a><a data-screen="review" href="index.html">Review</a><a data-screen="performance" href="performance.html">Performance</a>
+  </nav>
+  <span class="grow"></span>
+  <section class="readout" aria-label="Reading">
+    <span class="lbl">Reading</span>
+    <span class="readout-text" id="model-text">Asking Double Check</span>
+    <span class="readout-figs" id="model-figs"></span>
+  </section>
+  <button class="bar-btn" id="settings-open" type="button" aria-haspopup="dialog">Settings</button>
+</header>
+
+<main class="home is-empty" id="home">
+  <div class="home-mid">
+   <div class="stage-wrap">
+    <div class="hero">
+      <div id="m3d" aria-hidden="true"></div>
+      <div class="hero-words">
+        <p class="kicker">Private by default &middot; works on this computer</p>
+        <p class="headline">Drop it in. <em>Double</em> checked.</p>
+        <p class="lede">Double Check reads your documents (letters, statements, forms, receipts, contracts), masks Social Security numbers, account numbers and people's names, and links every figure to the spot on the page it came from. You look it over, then send the clean copy.</p>
+        <ol class="steps">
+          <li><b>1&ensp;Drop</b>PDFs, scans<span class="pics">, photos</span>, spreadsheets, text or Word files.</li>
+          <li><b>2&ensp;Look</b>See what was masked and where each figure came from.</li>
+          <li><b>3&ensp;Send</b>Confirm the clean copy. The original stays here.</li>
+        </ol>
+      </div>
+    </div>
+    <section class="run" id="run" aria-labelledby="run-h">
+      <h2 class="sr" id="run-h">This run</h2>
+      <div class="run-mark" aria-hidden="true">
+        <svg class="dc-mark t-none" id="mk" viewBox="0 0 32 32" focusable="false">
+          <defs>
+            <clipPath id="mk-soft"><rect width="32" height="32" rx="7"/></clipPath>
+            <clipPath id="mk-level"><rect id="mk-level-rect" class="mk-level" width="32" height="32"/></clipPath>
+          </defs>
+          <g clip-path="url(#mk-soft)">
+            <rect class="mk-base" width="32" height="32"/>
+            <path class="mk-base-tick" d="M5 17l5 5 9-11"/><path class="mk-base-tick" d="M15 22l1 0 11-12"/>
+            <g clip-path="url(#mk-level)">
+              <rect class="mk-box" width="32" height="32"/>
+              <path class="mk-one" d="M5 17l5 5 9-11"/><path class="mk-two" d="M15 22l1 0 11-12"/>
+            </g>
+          </g>
+        </svg>
+        <span class="mk-ring" id="mk-ring"></span>
+      </div>
+      <div class="run-words">
+        <p class="run-count" id="run-count" role="status"></p>
+        <p class="run-now" id="run-now"></p>
+        <p class="run-last" id="run-last" hidden><span class="chip" id="run-chip"></span><span id="run-last-words"></span></p>
+      </div>
+      <span class="run-meter" id="run-meter" role="progressbar" aria-label="Files read in this run" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0"><span class="run-meter-fill" id="run-meter-fill"></span></span>
+    </section>
+
+    <section class="drop-card" aria-labelledby="drop-h">
+      <div class="dropzone" id="zone">
+        <div class="zone-head">
+          <svg class="zone-icon" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M12 6h12l8 8v20H12z"/><path d="M24 6v8h8"/><path d="M8 12v26h20"/><path d="M22 30V19m-4 4 4-4 4 4"/></svg>
+          <h1 class="big" id="drop-h">Drop documents or a folder here</h1>
+        </div>
+        <div class="zone-row">
+          <button class="btn" id="choose" type="button">Choose files</button>
+          <input type="file" id="pick" multiple accept=".pdf,.csv,.xlsx,.xls,.txt,.docx,.jpg,.jpeg,.png" hidden>
+          <button class="btn" id="choose-folder" type="button">Choose a folder</button>
+          <input type="file" id="pick-folder" webkitdirectory multiple hidden>
+          <button class="btn" id="inbox" type="button">Take files from the inbox folder</button>
+        </div>
+        <p class="zone-sub">PDFs, scans<span class="pics"> and photos (JPG or PNG)</span>, spreadsheets, text or Word. Each file is read in turn as it lands.</p>
+      </div>
+      <p class="drop-said" id="status" role="status"></p>
+      <p class="empty-line" id="empty-line" hidden>No files yet. Drop documents above: each one is read in turn and shows in the list. <button class="link" id="practice" type="button">Try three made-up ones</button></p>
+    </section>
+
+    <section class="use" id="use" hidden aria-labelledby="use-h">
+      <h2 id="use-h">What will you use it for?</h2>
+      <div class="use-list" data-uses></div>
+    </section>
+    <form class="whose" id="whose" hidden novalidate aria-labelledby="whose-h">
+      <h2 id="whose-h">Whose papers are these?</h2>
+      <p class="whose-why">Say it, and that name is hidden wherever it stands. You can leave it out.</p>
+      <div class="whose-list" id="whose-list" role="radiogroup" aria-labelledby="whose-h"></div>
+      <div class="whose-new" id="whose-new">
+        <fieldset class="whose-is"><legend class="sr">Is it a business or a person?</legend>
+          <label class="who"><input type="radio" name="whose-is" value="business" checked><span class="who-name">A business</span></label>
+          <label class="who"><input type="radio" name="whose-is" value="person"><span class="who-name">A person</span></label>
+        </fieldset>
+        <label for="whose-name" id="whose-name-l">Its name</label>
+        <input id="whose-name" autocomplete="off" spellcheck="false" maxlength="200">
+        <label for="whose-people">Other people to hide <span class="opt">optional</span></label>
+        <input id="whose-people" autocomplete="off" spellcheck="false" aria-describedby="whose-people-hint">
+        <p class="hint" id="whose-people-hint">Owners, staff, family. Put a comma between names.</p>
+        <details class="whose-more" id="whose-more">
+          <summary>Their address, phone and email <span class="opt" id="whose-filled"></span></summary>
+          <div class="whose-grid">
+            <label class="w4" for="whose-street">Street</label><input class="w4" id="whose-street" autocomplete="off" spellcheck="false">
+            <label class="g-city" for="whose-city">City</label><input class="g-city" id="whose-city" autocomplete="off" spellcheck="false">
+            <label class="g-state" for="whose-state">State</label><input class="g-state" id="whose-state" autocomplete="off" spellcheck="false" maxlength="20">
+            <label class="g-zip" for="whose-zip">ZIP</label><input class="g-zip" id="whose-zip" autocomplete="off" inputmode="numeric" maxlength="10">
+            <label class="g-phone" for="whose-phone">Phone</label><input class="g-phone" id="whose-phone" autocomplete="off" inputmode="tel">
+            <label class="g-email" for="whose-email">Email</label><input class="g-email" id="whose-email" autocomplete="off" inputmode="email" spellcheck="false">
+          </div>
+        </details>
+      </div>
+      <p class="pop-err" id="whose-err" role="alert"></p>
+      <div class="whose-acts">
+        <button class="btn primary" id="whose-go" type="submit">Use this name</button>
+        <button class="link" id="whose-skip" type="button">Leave it out</button>
+      </div>
+    </form>
+    <section class="safe" id="safe" hidden aria-labelledby="safe-h">
+      <div class="safe-words">
+        <h2 id="safe-h">No clean copies yet</h2>
+        <p id="safe-words"></p>
+      </div>
+      <div class="safe-acts" id="safe-acts" hidden>
+        <button class="btn primary" id="safe-open" type="button">Open the folder</button>
+        <a class="btn" id="safe-zip" href="#" download>Download them</a>
+      </div>
+      <p class="safe-said" id="safe-said" role="status"></p>
+    </section>
+    <section class="models" aria-labelledby="models-h">
+    <div class="models-head">
+      <h2 id="models-h">Models</h2>
+      <p>Optional. Double Check reads typed files without one. A model reads scans<span class="pics"> and photos</span>: you choose it, it downloads from its maker onto this computer, and every file is checked before it is used.</p>
+    </div>
+    <ul class="model-list">
+      <li class="model-row" data-model="Qwen3VL-4B-Instruct-Q4_K_M" data-which="qwen">
+        <span class="model-dot" aria-hidden="true"></span>
+        <details class="model-more">
+          <summary><b>Qwen3-VL 4B</b><span class="model-tag">Recommended · reads scans<span class="pics">, photos</span> and names · 3.0 GB · any graphics card, or none</span></summary>
+          <p>Made by the Qwen team, downloaded from Hugging Face. It reads scanned pages from their pictures and takes a second look for people's names. It needs 6 GB of free memory, and works with any graphics card or none. License: <a href="https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Apache-2.0</a>. The runner, llama.cpp, comes with it (MIT).</p>
+        </details>
+        <span class="model-state" data-for="model">Checking</span>
+        <button class="btn model-get" type="button" data-install="qwen" hidden>Install</button>
+      </li>
+      <li class="model-row" data-model="ocria" data-which="ocria">
+        <span class="model-dot" aria-hidden="true"></span>
+        <details class="model-more">
+          <summary><b>OCRia-nano</b><span class="model-tag">A third reader that checks the other two · no graphics card · 143 MB</span></summary>
+          <p>Made by LlamaIndex. The part that runs it, ONNX Runtime, comes from Microsoft. It reads scanned pages beside the other readers and checks their figures and ID numbers. Scans can be read without it. License: <a href="https://huggingface.co/llamaindex/OCRia-nano/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">the OCRia-nano model license</a>, which is not open source: read it before you install.</p>
+        </details>
+        <span class="model-state" data-for="ocria">Checking</span>
+        <button class="btn model-get" type="button" data-install="ocria" hidden>Install</button>
+      </li>
+      <li class="model-row" data-model="none">
+        <span class="model-dot" aria-hidden="true"></span>
+        <details class="model-more">
+          <summary><b>No model</b><span class="model-tag">Typed files only · any computer</span></summary>
+          <p>Typed PDFs, spreadsheets, text and Word files are read and masked as usual. Scanned pages<span class="pics"> and photos</span> come to you to mark by hand. How each choice does on your own files is on the <a href="performance.html">Performance</a> screen.</p>
+        </details>
+        <span class="model-state" data-for="none">Always there</span>
+      </li>
+    </ul>
+    <details class="credits-box">
+      <summary>Built on the work of 13 open projects</summary>
+      <ul class="credits">
+      <li><a href="https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct" target="_blank" rel="noopener noreferrer">Qwen3-VL</a><span class="c-lic">Apache-2.0</span><span class="c-what">The Qwen team. Reads scanned pages, looks for names</span></li>
+      <li><a href="https://huggingface.co/llamaindex/OCRia-nano" target="_blank" rel="noopener noreferrer">OCRia-nano</a><span class="c-lic">OCRia-nano license</span><span class="c-what">LlamaIndex. Checks what the other readers read</span></li>
+      <li><a href="https://github.com/run-llama/liteparse" target="_blank" rel="noopener noreferrer">LiteParse</a><span class="c-lic">Apache-2.0</span><span class="c-what">LlamaIndex. Runs OCRia-nano</span></li>
+      <li><a href="https://github.com/RapidAI/RapidOCR" target="_blank" rel="noopener noreferrer">RapidOCR</a><span class="c-lic">Apache-2.0</span><span class="c-what">RapidAI. Reads scanned pages</span></li>
+      <li><a href="https://github.com/ggml-org/llama.cpp" target="_blank" rel="noopener noreferrer">llama.cpp</a><span class="c-lic">MIT</span><span class="c-what">ggml-org. Runs the model on this computer</span></li>
+      <li><a href="https://github.com/microsoft/onnxruntime" target="_blank" rel="noopener noreferrer">ONNX Runtime</a><span class="c-lic">MIT</span><span class="c-what">Microsoft. Runs the scan readers</span></li>
+      <li><a href="https://github.com/pypdfium2-team/pypdfium2" target="_blank" rel="noopener noreferrer">pypdfium2</a><span class="c-lic">BSD / Apache-2.0</span><span class="c-what">Draws each PDF page, through PDFium</span></li>
+      <li><a href="https://github.com/py-pdf/pypdf" target="_blank" rel="noopener noreferrer">pypdf</a><span class="c-lic">BSD</span><span class="c-what">Reads the text of PDFs</span></li>
+      <li><a href="https://github.com/python-pillow/Pillow" target="_blank" rel="noopener noreferrer">Pillow</a><span class="c-lic">MIT-CMU</span><span class="c-what">Works with page pictures</span></li>
+      <li><a href="https://foss.heptapod.net/openpyxl/openpyxl" target="_blank" rel="noopener noreferrer">openpyxl</a><span class="c-lic">MIT</span><span class="c-what">Reads spreadsheets</span></li>
+      <li><a href="https://github.com/numpy/numpy" target="_blank" rel="noopener noreferrer">NumPy</a><span class="c-lic">BSD</span><span class="c-what">The numbers under the readers</span></li>
+      <li><a href="https://github.com/sora-xor/sora-font" target="_blank" rel="noopener noreferrer">Sora</a><span class="c-lic">SIL OFL</span><span class="c-what">The type of the name and headlines</span></li>
+      <li><a href="https://www.brailleinstitute.org/freefont/" target="_blank" rel="noopener noreferrer">Atkinson Hyperlegible</a><span class="c-lic">SIL OFL</span><span class="c-what">Braille Institute. The type of every word</span></li>
+      </ul>
+      <p class="credits-thanks">Each link opens that project's own page. Thank you to every one of them.</p>
+    </details>
+  </section>
+    <div class="stage-foot" role="navigation" aria-label="How to">
+      <span>How to:</span>
+      <button class="howto-btn" type="button" data-howto="howto-batch"><span>Drop a batch</span></button>
+      <button class="howto-btn" type="button" data-howto="howto-whose"><span>Say whose they are</span></button>
+      <button class="howto-btn" type="button" data-howto="howto-send"><span>Set up the send folder</span></button>
+      <button class="howto-btn" type="button" data-howto="howto-review"><span>Review a file</span></button>
+      <button class="howto-btn" type="button" data-howto="howto-again"><span>Read again and Delete</span></button>
+    </div>
+   </div>
+  </div>
+
+  <section class="roster" id="files" hidden tabindex="-1" aria-labelledby="files-h">
+    <div class="roster-head">
+      <h2 id="files-h">Files</h2>
+      <span class="roster-sum" id="sum"></span>
+    </div>
+    <div class="roster-list" id="roster-list">
+      <ol class="roster-rows" id="rows"></ol>
+      <details class="done-fold" id="done-fold" hidden>
+        <summary id="done-sum">Done</summary>
+        <ol class="roster-rows" id="done-rows"></ol>
+      </details>
+    </div>
+    <div class="roster-foot">
+      <div class="roster-acts">
+        <button class="link" id="readall-open" type="button" hidden>Read all again</button>
+        <button class="link danger" id="delall-open" type="button" hidden>Delete all files</button>
+      </div>
+      <div class="delall" id="readall" role="group" aria-labelledby="readall-ask" hidden>
+        <span id="readall-ask"></span>
+        <span class="delall-row">
+          <button class="btn small" id="readall-go" type="button">Read all again</button>
+          <button class="link" id="readall-cancel" type="button">Cancel</button>
+        </span>
+      </div>
+      <form class="delall" id="delall" hidden aria-label="Delete all files">
+        <label for="delall-words">Type DELETE ALL to delete every file and everything Double Check kept for them. Files still in the inbox folder stay there.</label>
+        <input id="delall-words" autocomplete="off" spellcheck="false">
+        <span class="delall-row">
+          <button class="btn small" id="delall-go" type="submit" aria-disabled="true">Delete all files</button>
+          <button class="link" id="delall-cancel" type="button">Cancel</button>
+        </span>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<dialog class="howto" id="howto-batch" aria-labelledby="howto-batch-h">
+  <h2 id="howto-batch-h">Drop a batch</h2>
+  <p>Drag files, or a whole folder, onto the drop area. Choose files and Choose a folder do the same from a window, and Take files from the inbox folder takes what is waiting there.</p>
+  <p>Double Check takes PDF, CSV, Excel, text and Word files<span class="pics">, and scans and photos saved as JPG or PNG</span>. It reads them one at a time, in the order they landed, whatever page you have open.</p>
+  <p>The mark above the drop fills as each file is read and takes the color of the last one finished. When the reading is done it shows how the run came out: its own blue when nothing waits for you, yellow when a file waits for you (a page to mark by hand, or a line held for you), red only when a file must be looked at before it can go anywhere (it could not be read, its reading stopped, or the model that checks names could not start or stopped partway). The words beside the mark always say the same.</p>
+  <form method="dialog"><button class="btn">Close</button></form>
+</dialog>
+<dialog class="howto" id="howto-whose" aria-labelledby="howto-whose-h">
+  <h2 id="howto-whose-h">Say whose they are</h2>
+  <p>Right after a drop, Double Check asks whose papers they are. Type the name of the business or the person, and anyone else it should hide. Their address, phone and email are hidden too when you add them.</p>
+  <p>You can leave it out. Double Check then hides the numbers and the names it can tell are names, so look closer in Review.</p>
+  <p>To change it for one file, open the file in Review. The name is beside the kind of document.</p>
+  <form method="dialog"><button class="btn">Close</button></form>
+</dialog>
+<dialog class="howto" id="howto-send" aria-labelledby="howto-send-h">
+  <h2 id="howto-send-h">Settings</h2>
+  <h3 class="send-h">What you use it for</h3>
+  <div class="use-list on-white" data-uses></div>
+  <h3 class="send-h">Where clean copies go</h3>
+  <p>Every clean copy is written into one folder on this computer. It can be a shared or synced folder, or the one your other software reads.</p>
+  <p class="send-now">Clean copies go to: <b id="send-now">not chosen yet</b></p>
+  <form class="send-set" id="send-set">
+    <label for="send-folder-in">Folder</label>
+    <input id="send-folder-in" type="text" spellcheck="false" autocomplete="off" placeholder="Paste the folder's full path">
+    <button class="btn primary" type="submit">Use this folder</button>
+  </form>
+  <p class="send-tip">To get a folder's path: open it in File Explorer, click the address bar and copy. A folder that is not there yet is made.</p>
+  <h3 class="send-h">How copies are filed</h3>
+  <div class="layouts" id="send-layouts" role="radiogroup" aria-label="How copies are filed">
+    <label class="layout"><input type="radio" name="send-layout" value="client-year"><b>By name, then year</b><span>Any business or person</span><code>Papers 1 / 2026 / Letter /</code></label>
+    <label class="layout"><input type="radio" name="send-layout" value="office"><b>Office papers (AP/AR)</b><span>Bills, invoices, receipts</span><code>Papers 1 / Accounts payable / 2026 /</code></label>
+    <label class="layout"><input type="radio" name="send-layout" value="accounting"><b>Books and tax</b><span>Bookkeepers and tax preparers</span><code>Papers 1 / Tax prep / 2026 / W-2 /</code></label>
+    <label class="layout"><input type="radio" name="send-layout" value="legal"><b>Legal matters</b><span>One folder for each matter</span><code>Papers 1 / Contract or agreement / 2026 /</code></label>
+    <label class="layout"><input type="radio" name="send-layout" value="people"><b>People files (HR)</b><span>One folder for each person</span><code>Papers 1 / ID document /</code></label>
+    <label class="layout"><input type="radio" name="send-layout" value="year-month"><b>By date</b><span>Everyone together</span><code>2026 / 2026-03 / Receipt /</code></label>
+    <label class="layout"><input type="radio" name="send-layout" value="flat"><b>Everything in one folder</b><span>Sorted by you, later</span><code>(that one folder)</code></label>
+  </div>
+  <p class="send-tip">The kind of document is the one picked in Review. Each name gets a numbered folder, such as Papers 1, because a name on a folder would show whose papers they are. The list on Home says which folder is whose.</p>
+  <p class="send-said" id="send-said" role="status"></p>
+  <section class="connect" id="connect" aria-labelledby="connect-h">
+    <h3 class="send-h" id="connect-h">Connect another program</h3>
+    <p>Your accounting agent, or any program on this computer, can take the finished copies by itself. Give it this address and key.</p>
+    <div class="connect-row"><label for="connect-at">Address</label><input id="connect-at" readonly><button class="btn" type="button" data-copy="connect-at">Copy</button></div>
+    <div class="connect-row"><label for="connect-key">Key</label><input id="connect-key" type="password" readonly autocomplete="off"><button class="btn" type="button" data-copy="connect-key">Copy</button></div>
+    <p class="send-said" id="connect-said" role="status"></p>
+    <p class="send-tip">It gets only copies you saved. The key can't open your papers.</p>
+  </section>
+  <form method="dialog"><button class="btn">Close</button></form>
+</dialog>
+<dialog class="howto install" id="model-install" aria-labelledby="install-h">
+  <h2 id="install-h">Install a model</h2>
+  <p id="install-what"></p>
+  <p class="install-fit" id="install-fit" hidden></p>
+  <label class="install-ok"><input type="checkbox" id="install-accept"> <span id="install-license">I have read the license and accept it.</span></label>
+  <p class="install-said" id="install-said" role="status"></p>
+  <div class="install-acts">
+    <button class="btn primary" type="button" id="install-go" disabled>Download and install</button>
+    <form method="dialog"><button class="btn">Close</button></form>
+  </div>
+</dialog>
+<dialog class="howto" id="howto-review" aria-labelledby="howto-review-h">
+  <h2 id="howto-review-h">Review a file</h2>
+  <p>Press Review on a file in the list on the left, or Review in the top bar. Review shows the page picture beside the text that is sent.</p>
+  <p>Check the masks, mark anything Double Check missed, then Confirm and send it. After a send the next file to review opens by itself; a switch on Review turns that off.</p>
+  <p>If no model checked a file for names, Review says so. Look over every page, mask what was missed, then confirm. If a model is on this computer but could not start, or stopped partway, the file cannot be confirmed or sent until it is read again.</p>
+  <form method="dialog"><button class="btn">Close</button></form>
+</dialog>
+<dialog class="howto" id="howto-again" aria-labelledby="howto-again-h">
+  <h2 id="howto-again-h">Read again and Delete</h2>
+  <p>Read again puts a file back in the line. Your hand masks are kept, and the file goes back to To review, so you confirm and send it again. Read all again does that for every file not already waiting.</p>
+  <p>Delete removes one file and everything Double Check kept for it, after one confirm. A file being read can be deleted once its reading ends. Delete all asks you to type DELETE ALL; files still in the inbox folder stay there.</p>
+  <form method="dialog"><button class="btn">Close</button></form>
+</dialog>
+<footer class="foot stage-foot-bar">
+  <a class="support" href="https://cash.app/$wilsonp25" target="_blank" rel="noopener noreferrer">
+    <span class="support-tile"><img src="img/asher.jpg" width="44" height="44" alt="Asher, in his red shirt"></span>
+    <span class="support-words"><b>Buy Asher a pup cup</b><span>Saved you time? A portion of every tip goes to Asher's PupCup Fund.</span></span>
+  </a>
+  <span class="grow"></span>
+  <span class="foot-note">Nothing leaves this computer until you send it.</span>
+  <a class="maker" href="https://wilsonworks.studio" target="_blank" rel="noopener noreferrer" aria-label="Made by WilsonWorks (wilsonworks.studio)">
+    <span class="maker-mark">
+      <img src="img/ww-wordmark.png" width="505" height="56" alt="">
+      <svg class="maker-orb" viewBox="0 0 64 64" aria-hidden="true">
+        <defs>
+          <radialGradient id="mk-orb" cx="35%" cy="32%" r="68%"><stop offset="0%" stop-color="#ffffff"/><stop class="o-mid" offset="40%"/><stop class="o-deep" offset="100%"/></radialGradient>
+          <radialGradient id="mk-orb-glow" cx="50%" cy="50%" r="50%"><stop class="o-glow" offset="55%"/><stop class="o-fade" offset="100%"/></radialGradient>
+        </defs>
+        <circle cx="32" cy="32" r="32" fill="url(#mk-orb-glow)"/>
+        <circle cx="32" cy="32" r="16" fill="url(#mk-orb)"/>
+        <circle cx="27" cy="27" r="3.8" fill="#ffffff" fill-opacity=".55"/>
+      </svg>
+    </span>
+  </a>
+</footer>
+</body>
+</html>

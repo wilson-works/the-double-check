@@ -1,0 +1,6 @@
+{
+  "title": "Double Check review",
+  "vault": "example-vault",
+  "reviewer": "Reviewer",
+  "kinds": ["SSN", "ITIN", "EIN", "ACCOUNT", "CARD", "ROUTING", "NAME", "ADDRESS", "PHONE", "EMAIL", "WEB", "AMOUNT"]
+}

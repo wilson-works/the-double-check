@@ -1,0 +1,11 @@
+{
+  "is": "person",
+  "name": "Delphine Arkwright",
+  "people": "Theo Arkwright, Rosalind Penhale",
+  "street": "77 Example Lane",
+  "city": "Exampleton",
+  "state": "OK",
+  "zip": "00000",
+  "phone": "555-555-0177",
+  "email": "delphine@example.com"
+}

@@ -1,0 +1,31 @@
+# Each package at the one version Double Check was tried with. THIRD-PARTY.md has their licenses.
+openpyxl==3.1.5
+et_xmlfile==2.0.0
+pypdf==6.21.2
+pypdfium2==5.14.0
+xlrd==2.0.2
+defusedxml==0.7.1
+pillow==13.0.0
+# the first scan reader, and what it needs
+rapidocr==3.10.0
+onnxruntime==1.31.0
+opencv-python-headless==5.0.0.93
+numpy==2.5.4
+shapely==2.2.0
+pyclipper==1.4.0
+omegaconf==2.4.0
+PyYAML==6.0.5
+requests==2.34.2
+urllib3==2.8.1
+idna==3.22
+charset-normalizer==3.5.3
+certifi==2026.11.20
+tqdm==4.70.2
+colorlog==6.12.0
+colorama==0.4.6
+six==1.17.0
+flatbuffers==26.12.11
+protobuf==7.37.1
+packaging==26.4
+# runs OCRia-nano, when you add it
+liteparse==2.23.3

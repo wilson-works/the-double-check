@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+<meta name="referrer" content="no-referrer">
+<title>Performance - Double Check</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="review.css">
+<link rel="stylesheet" href="look.css">
+<link rel="stylesheet" href="performance.css">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="stage.css">
+<script src="common.js" defer></script>
+<script src="words.js" defer></script>
+<script src="performance.js" defer></script>
+<script src="perf-track.js" defer></script>
+<script src="mark3d.js" defer></script>
+</head>
+<body class="plain desk stage-app">
+<a class="skip" href="#main">Skip to the performance widgets</a>
+<header class="bar">
+  <span class="brand"><span class="bar-mark" id="m3d" aria-hidden="true"></span><span class="mark">Double Check</span></span>
+  <nav class="screens" aria-label="Screens">
+    <a data-screen="drop" href="home.html">Home</a><a data-screen="watch" href="watch.html">Watch</a><a data-screen="review" href="index.html">Review</a><a data-screen="performance" href="performance.html">Performance</a>
+  </nav>
+  <span class="grow"></span>
+  <section class="readout" aria-label="Reading">
+    <span class="lbl">Reading</span>
+    <span class="readout-text" id="model-text">Asking Double Check</span>
+    <span class="meter" id="meter" role="progressbar" aria-label="Documents read" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0"><span class="meter-fill" id="meter-fill"></span></span>
+    <span class="readout-figs" id="model-figs"></span>
+  </section>
+</header>
+<main class="perf" id="main" tabindex="-1">
+  <h1 class="sr">Performance</h1>
+
+  <section class="p-stage" aria-labelledby="p-h">
+    <div class="p-top">
+      <div class="p-words">
+        <p class="kicker">Performance · every reading on this computer</p>
+        <h2 class="headline p-headline" id="p-h">How it is <em>reading</em>.</h2>
+      </div>
+      <div class="p-controls">
+        <div class="p-pick" id="p-models-pick" role="group" aria-label="Which model"></div>
+        <div class="group" role="group" aria-label="Range" id="p-range"></div>
+      </div>
+    </div>
+    <div class="p-tiles" id="p-tiles"><p class="p-empty">Loading</p></div>
+    <div class="p-chart-box">
+      <div class="p-chart-head"><h3 id="p-chart-h">Seconds a page, by day</h3><span class="grow"></span><div class="group" role="group" aria-label="Measure" id="p-measure"></div></div>
+      <div class="p-chart" id="p-chart"></div>
+      <div class="p-legend" id="p-legend"></div>
+    </div>
+    <div class="p-vs-box">
+      <h3>Head to head</h3>
+      <p class="p-vs-sub">Two models on the same footing: per page and per 100 pages, over the range above.</p>
+      <div id="p-versus"></div>
+    </div>
+    <div class="p-table-box">
+      <table class="p-table" aria-labelledby="p-table-h">
+        <caption id="p-table-h">Each model on this computer</caption>
+        <thead><tr><th scope="col">Model</th><th scope="col">Readings</th><th scope="col">Pages</th><th scope="col">Seconds a page</th><th scope="col">IDs masked</th><th scope="col">Names masked</th><th scope="col">Scans handed to you</th><th scope="col">Changes per 100 pages</th><th scope="col">ID misses</th><th scope="col">Last used</th></tr></thead>
+        <tbody id="p-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <details class="teach" id="teach">
+  <summary class="p-teach"><h2>Teaching Double Check</h2><span>How well it does on test files, the problems you noted, and what it has learned from you</span></summary>
+  <div class="perf-teach">
+
+  <section class="widget w-score" id="w-score" aria-labelledby="score-h">
+    <div class="w-head">
+      <h2 id="score-h">Scorecard</h2>
+      <span class="w-count" id="score-set"></span>
+    </div>
+    <p class="w-sub" id="score-sub">About one file in five is kept as a test and never teaches Double Check. A change counts as better only when no ID number is missed and nothing else gets worse.</p>
+    <div id="card"><p class="w-empty">Loading</p></div>
+    <div class="sc-grid" id="score-more" hidden>
+      <div class="sc-part">
+        <h3>The test files</h3>
+        <p class="w-sub" id="held-sum"></p>
+        <div class="w-box">
+          <table class="w-table held"><colgroup><col><col class="w-fp"></colgroup>
+            <thead><tr><th scope="col">Document</th><th scope="col">Fingerprint</th></tr></thead><tbody id="held-rows"></tbody></table>
+        </div>
+      </div>
+      <div class="sc-part">
+        <h3>What it missed</h3>
+        <p class="w-sub">A short report made from your changes: the kind of each miss and the shape of its number, with no digit and no word of any document. Test files are left out.</p>
+        <p class="w-acts"><button class="btn" id="export" type="button">Write the report</button> <span id="export-status" role="status"></span></p>
+        <div id="shapes"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="widget w-findings" id="w-findings" tabindex="-1" aria-labelledby="findings-h">
+    <div class="w-head">
+      <h2 id="findings-h">Findings</h2>
+      <span class="w-count" id="f-sum"></span>
+      <span class="grow"></span>
+      <div class="group" role="group" aria-label="Show" id="f-show">
+        <button class="tool" type="button" data-show="open" aria-pressed="true">Open</button>
+        <button class="tool" type="button" data-show="fixed" aria-pressed="false">Fixed</button>
+        <button class="tool" type="button" data-show="all" aria-pressed="false">All</button>
+      </div>
+    </div>
+    <div class="w-save" id="f-save-row">
+      <button class="btn" id="save" type="button" aria-describedby="save-about">Save findings for the team</button>
+      <p class="w-sub" id="save-about">Saves the open notes not saved before to the team's folder on this computer: the date, the kind of document, the page, the kind of problem, the Drop counts, the box's place and your words with names and figures masked. Never a picture, a file name or the document's text.</p>
+    </div>
+    <p class="w-status" id="save-status" role="status"></p>
+    <div class="w-list" id="f-list"><p class="w-empty">Loading</p></div>
+  </section>
+
+  <section class="widget w-library" id="w-library" tabindex="-1" aria-labelledby="library-h">
+    <div class="w-head">
+      <h2 id="library-h">Library</h2>
+      <span class="w-count" id="l-sum"></span>
+    </div>
+    <p class="w-sub" id="l-about">Each kind of document keeps its own list on this computer: words to mask, words to keep readable, and your notes. The next reading of that kind uses it. Remove anything taught by mistake.</p>
+    <p class="w-status" id="l-status" role="status"></p>
+    <div class="w-list" id="l-list"><p class="w-empty">Loading</p></div>
+  </section>
+  </div>
+  </details>
+</main>
+<footer class="foot"><span>Nothing leaves this computer until you send it.</span></footer>
+</body>
+</html>

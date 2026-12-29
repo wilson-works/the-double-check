@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+<meta name="referrer" content="no-referrer">
+<title>Review - Double Check</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="review.css">
+<link rel="stylesheet" href="look.css">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="stage.css">
+<script src="common.js" defer></script>
+<script src="words.js" defer></script>
+<script src="review-doc.js" defer></script>
+<script src="review-figures.js" defer></script>
+<script src="review-panel.js" defer></script>
+<script src="review-queue.js" defer></script>
+<script src="review-edit.js" defer></script>
+<script src="review.js" defer></script>
+<script src="mark3d.js" defer></script>
+</head>
+<body class="desk one-bar stage-app">
+<a class="skip" href="#bench">Skip to the pages</a>
+
+<header class="bar">
+  <span class="brand"><span class="bar-mark" id="m3d" aria-hidden="true"></span><span class="mark">Double Check</span></span>
+  <nav class="screens" aria-label="Screens">
+    <a data-screen="drop" href="home.html">Home</a><a data-screen="watch" href="watch.html">Watch</a><a data-screen="review" href="index.html">Review</a><a data-screen="performance" href="performance.html">Performance</a>
+  </nav>
+  <span class="grow"></span>
+  <section class="readout" aria-label="Reading">
+    <span class="lbl">Reading</span>
+    <span class="readout-text" id="model-text">Asking Double Check</span>
+    <span class="meter" id="meter" role="progressbar" aria-label="Documents read" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0"><span class="meter-fill" id="meter-fill"></span></span>
+    <span class="readout-figs" id="model-figs"></span>
+    <span class="second-look" id="second-look" hidden></span>
+  </section>
+</header>
+
+<section class="filebar toolrow" aria-label="Files and tools">
+  <div class="queue">
+    <button class="btn nav-btn" id="file-prev" type="button" aria-keyshortcuts="[" title="Previous file ([)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg>Previous</button>
+    <label class="doc"><span class="sr">Open a file</span><select id="doc-pick"></select></label><button class="btn small" id="doc-go" type="button">Open</button>
+    <button class="btn nav-btn" id="file-next" type="button" aria-keyshortcuts="]" title="Next file (])">Next file<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
+  </div>
+  <div class="tools" role="toolbar" aria-label="Edit tools">
+    <div class="group">
+      <button class="tool" id="undo" aria-keyshortcuts="Control+Z" title="Undo (Ctrl+Z)">Undo</button>
+      <button class="tool" id="redo" aria-keyshortcuts="Control+Y" title="Redo (Ctrl+Y)">Redo</button>
+    </div>
+    <div class="group" role="group" aria-label="View">
+      <button class="tool" data-view="review" aria-pressed="true">Review</button>
+      <button class="tool" data-view="figures" aria-pressed="false">Figures</button>
+      <button class="tool" data-view="masked" aria-pressed="false">Masked copy</button>
+    </div>
+  </div>
+  <p class="bench-hint" id="hint">The text is what is sent; the picture is for checking. Press a mask or a figure to change it.</p>
+  <span class="sr" id="doc-name"></span>
+</section>
+
+<main class="work">
+  <section class="bench scroll" id="bench" tabindex="-1" aria-label="The pages as Double Check read them">
+    <div class="viewbar" role="toolbar" aria-label="This page">
+      <button class="turn" id="prev" type="button" aria-label="Previous page" title="Previous page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+      <span class="vb-page"><span class="pageno" id="pageno" aria-live="polite">Page 1 of 1</span><span class="pg-by" id="page-by"></span></span>
+      <div class="zoom" role="group" aria-label="Size of the pictures">
+        <button class="zbtn" id="zoom-out" type="button" aria-label="Zoom out (-)" aria-keyshortcuts="Minus" title="Zoom out (key -)">&#8722;</button>
+        <button class="zbtn zfit" id="zoom-fit" type="button" aria-label="Fit the whole page (0)" aria-keyshortcuts="0" title="Fit the whole page (key 0)">Fit</button>
+        <button class="zbtn" id="zoom-in" type="button" aria-label="Zoom in (+)" aria-keyshortcuts="Shift+Equal" title="Zoom in (key +)">+</button>
+        <span class="zlvl" id="zoom-lvl" aria-live="polite"></span>
+      </div>
+      <button class="switch" id="peek" type="button" role="switch" aria-checked="false"><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span>Show what is under the masks</button>
+      <button class="btn small" id="note-page" type="button">Note a problem</button>
+      <button class="turn" id="next" type="button" aria-label="Next page" title="Next page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
+    </div>
+    <p class="bench-msg" id="rereading" role="status"></p>
+    <div class="pages" id="pages"><p class="bench-msg">Loading</p></div>
+    <div class="sheet-copy" id="copy" hidden></div>
+    <div class="figures" id="figures" hidden></div>
+  </section>
+
+  <aside class="panel" aria-label="This document and this page">
+    <section class="docbox" id="docbox" aria-labelledby="doc-h">
+      <div class="box-head"><h1 id="doc-h">This document</h1><p class="saved-line" id="record-saved" role="status"></p></div>
+      <div class="facts">
+        <span class="qpos" id="queue-pos"></span>
+        <span id="doc-status" aria-live="polite"></span>
+        <span class="doc-kind" id="doc-kind"></span>
+        <span class="set" id="doc-set"></span>
+      </div>
+      <p class="sent-note" id="sent-note" role="status"></p>
+      <form id="record" class="record" novalidate>
+        <div class="fld">
+          <label class="field" for="kind">Kind of document</label>
+          <select id="kind" aria-describedby="record-saved"></select>
+        </div>
+        <div class="fld" id="kind-other-row" hidden><label class="field" for="kind-other">The kind, in a few words</label><input id="kind-other" maxlength="40" autocomplete="off"></div>
+        <div class="fld" id="papers-of-row" hidden><label class="field" for="papers-of">Whose papers</label><select id="papers-of" aria-describedby="papers-of-hint record-err"></select></div>
+        <p class="hint" id="papers-of-hint" hidden>For someone new, drop their papers on Home and say whose they are.</p>
+        <div class="fld" id="client-row" hidden>
+          <label class="field" for="client">Client code</label>
+          <input id="client" maxlength="8" autocomplete="off" spellcheck="false" aria-describedby="client-hint record-err">
+        </div>
+        <p class="hint" id="client-hint" hidden>Letters and digits, at most 8, never a name. Both save by themselves.</p>
+        <p class="pop-err" id="record-err" role="alert"></p>
+      </form>
+      <p class="teach-state" id="teach-state"></p>
+    </section>
+    <section class="sendbox" aria-labelledby="send-h">
+      <h2 id="send-h">Check and send</h2>
+      <p class="confirm-state" id="confirm-state"></p>
+      <p class="confirm-names" id="confirm-names"></p>
+      <p class="hint" id="confirm-why"></p>
+      <button class="btn small" id="show-left" type="button" hidden>Show the first one</button>
+      <button class="btn primary wide" id="confirm" type="button" aria-describedby="confirm-names confirm-why">Confirm redactions</button>
+      <div class="send-row">
+        <button class="btn" id="send-books" type="button">Send for books</button>
+        <button class="btn" id="send-tax" type="button">Send for tax prep</button>
+        <button class="btn" id="send-copy" type="button" hidden>Send the clean copy</button>
+      </div>
+      <p class="hint" id="send-why"></p>
+      <p class="hint" id="books-gets"></p>
+      <label class="tick next-on"><input type="checkbox" id="next-on" checked> <span id="next-on-words">After a send, open the next file to review</span></label>
+      <p class="send-result" id="send-result" role="status"></p>
+    </section>
+    <div class="panel-head">
+      <h2 id="panel-h">This page</h2>
+      <p class="counts" id="counts"></p>
+    </div>
+    <div class="ledger" id="ledger"></div>
+    <div class="panel-foot">
+      <button class="btn" id="unreadable">Page can't be read</button>
+      <button class="btn" id="checked">Next page</button>
+    </div>
+  </aside>
+</main>
+
+<footer class="foot">
+  <span id="stays">Nothing leaves this computer until you send it. Each change is saved beside the document and kept when it is read again.</span>
+  <span class="grow"></span>
+  <span id="saved" role="status"></span>
+</footer>
+
+<form class="pop" id="picker" hidden aria-labelledby="picker-h">
+  <h2 id="picker-h">What did Double Check miss?</h2>
+  <p class="pop-note" id="picker-note"></p>
+  <div class="kinds" id="kinds"></div>
+  <div class="pop-row left" id="picker-amount-row"><button type="button" class="btn small" id="picker-amount">Correct as an amount instead</button></div>
+  <div class="pop-row"><button type="button" class="btn" id="picker-cancel">Cancel</button><button class="btn primary" type="submit" id="picker-go">Mask it</button></div>
+</form>
+
+<form class="pop" id="editor" hidden role="dialog" tabindex="-1" aria-labelledby="editor-h" aria-describedby="editor-note reads" novalidate>
+  <h2 id="editor-h">Mask</h2>
+  <p class="pop-note" id="editor-note"></p>
+  <div class="reads-pic" id="reads-pic" role="group" tabindex="0" aria-label="The picture of the page. The arrow keys move it." hidden></div>
+  <dl class="reads" id="reads" hidden></dl>
+  <div id="editor-amt-row" hidden>
+    <p class="field" id="editor-now-lbl">Current amount</p>
+    <p class="amt-now" id="editor-now"></p>
+    <label class="field" for="editor-input" id="editor-input-lbl">The right amount</label>
+    <input id="editor-input" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="editor-err">
+  </div>
+  <div id="editor-why-row" hidden>
+    <label class="field" for="editor-why" id="editor-why-lbl">Why, for training (if you like)</label>
+    <input id="editor-why" maxlength="300" autocomplete="off" aria-describedby="editor-why-hint">
+    <p class="hint" id="editor-why-hint">Kept with this file as a note. Don't type names or figures.</p>
+  </div>
+  <p class="pop-note held-note" id="editor-held" hidden></p>
+  <p class="pop-err" id="editor-err" role="alert"></p>
+  <div class="pop-row"><button type="button" class="btn danger" id="editor-del" hidden>Delete</button><span class="grow"></span><button type="button" class="btn" id="editor-cancel">Cancel</button><button class="btn primary" type="submit" id="editor-go">Un-mask</button></div>
+</form>
+
+<form class="pop wide-pop" id="noter" hidden aria-labelledby="noter-h" novalidate>
+  <h2 id="noter-h">Note a problem</h2>
+  <fieldset class="seg">
+    <legend class="field">What went wrong</legend>
+    <label class="seg-opt"><input type="radio" name="nkind" value="missed"><span>Missed something</span></label>
+    <label class="seg-opt"><input type="radio" name="nkind" value="wrong_mask"><span>Masked the wrong thing</span></label>
+    <label class="seg-opt"><input type="radio" name="nkind" value="page_doubled_or_missing"><span>Page doubled or missing</span></label>
+    <label class="seg-opt"><input type="radio" name="nkind" value="sent_without_need"><span>Sent to a person without need</span></label>
+    <label class="seg-opt"><input type="radio" name="nkind" value="other"><span>Other</span></label>
+  </fieldset>
+  <label class="field" for="note-text">Your note</label>
+  <textarea id="note-text" rows="3" maxlength="2000" aria-describedby="note-hint"></textarea>
+  <p class="hint" id="note-hint">Don't type names or figures.</p>
+  <div id="note-warn" role="status"></div>
+  <p class="field">Place</p>
+  <p class="pop-note" id="note-place">On the whole page.</p>
+  <div class="pop-row left"><button type="button" class="btn small" id="note-draw">Draw a box on the page</button><button type="button" class="btn small" id="note-clear" hidden>Clear the box</button></div>
+  <p class="pop-err" id="note-err" role="alert"></p>
+  <div class="pop-row"><button type="button" class="btn" id="note-cancel">Cancel</button><button class="btn primary" type="submit" id="note-save">Add note</button></div>
+</form>
+</body>
+</html>

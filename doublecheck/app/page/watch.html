@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+<meta name="referrer" content="no-referrer">
+<title>Watch - Double Check</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="review.css">
+<link rel="stylesheet" href="look.css">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="stage.css">
+<script src="common.js" defer></script>
+<script src="words.js" defer></script>
+<script src="watch.js" defer></script>
+<script src="mark3d.js" defer></script>
+</head>
+<body class="plain desk stage-app">
+<a class="skip" href="#bench">Skip to the page</a>
+<header class="bar">
+  <span class="brand"><span class="bar-mark" id="m3d" aria-hidden="true"></span><span class="mark">Double Check</span></span>
+  <nav class="screens" aria-label="Screens">
+    <a data-screen="drop" href="home.html">Home</a><a data-screen="watch" href="watch.html">Watch</a><a data-screen="review" href="index.html">Review</a><a data-screen="performance" href="performance.html">Performance</a>
+  </nav>
+  <span class="grow"></span>
+  <section class="readout" aria-label="Reading">
+    <span class="lbl">Reading</span>
+    <span class="readout-text" id="model-text">Asking Double Check</span>
+    <span class="meter" id="meter" role="progressbar" aria-label="Documents read" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0"><span class="meter-fill" id="meter-fill"></span></span>
+    <span class="readout-figs" id="model-figs"></span>
+  </section>
+</header>
+<main class="work">
+  <section class="bench" id="bench" tabindex="-1" aria-labelledby="now-h">
+    <div class="w-hero">
+      <div class="w-tile" id="w-tile">
+        <svg class="w-ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="w-ring-bg" cx="60" cy="60" r="54"/><circle class="w-ring-fill" id="w-ring-fill" cx="60" cy="60" r="54" pathLength="100"/></svg>
+        <div class="m3d-host" aria-hidden="true"></div>
+      </div>
+      <div class="w-words">
+        <p class="kicker" id="w-kick">Watching</p>
+        <p class="w-name" id="w-name">Waiting for a document</p>
+        <p class="bench-hint" id="now-h" aria-live="polite">Waiting for a document</p>
+        <div class="w-acts">
+          <a class="btn primary" id="w-review" href="index.html" hidden>Review it</a>
+          <button class="btn" id="w-stay" type="button" hidden>Stay on this file</button>
+          <span class="w-count" id="w-count" aria-live="polite"></span>
+        </div>
+      </div>
+    </div>
+    <div class="sheet text" id="sheet"><p class="bench-msg">Nothing to show yet. Drop a document on the Drop screen and it shows here as it is read.</p></div>
+  </section>
+  <aside class="panel" aria-labelledby="q-h">
+    <div class="panel-head"><div class="box-head"><h1 id="q-h">Documents</h1><a class="btn primary small" id="review-next" href="index.html" hidden>Review the next file</a></div><p class="counts" id="counts"></p></div>
+    <div class="ledger"><ul class="rows" id="queue"></ul></div>
+  </aside>
+</main>
+<footer class="foot"><span>Nothing leaves this computer until you send it.</span></footer>
+</body>
+</html>
